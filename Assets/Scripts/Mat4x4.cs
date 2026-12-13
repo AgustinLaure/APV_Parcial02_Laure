@@ -1,6 +1,4 @@
 using CustomMath;
-using System.Linq.Expressions;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Mat4x4
@@ -107,6 +105,8 @@ public class Mat4x4
         }
     }
 
+
+    //matriz adjunta
     public Mat4x4 inverse
     {
         get
@@ -118,27 +118,34 @@ public class Mat4x4
                 return this;
             }
 
-            float det00 = Determinant3x3(new Vec3(m11, m21, m31), new Vec3(m12, m22, m32), new Vec3(m13, m23, m33));
-            float det01 = Determinant3x3(new Vec3(m01, m21, m31), new Vec3(m02, m22, m32), new Vec3(m03, m23, m33)) * -1;
-            float det02 = Determinant3x3(new Vec3(m01, m11, m31), new Vec3(m02, m12, m32), new Vec3(m03, m13, m33));
-            float det03 = Determinant3x3(new Vec3(m01, m11, m21), new Vec3(m02, m12, m22), new Vec3(m03, m13, m23)) * -1;
+            //cofactores
 
-            float det10 = Determinant3x3(new Vec3(m10, m20, m30), new Vec3(m12, m22, m32), new Vec3(m13, m23, m33)) * -1;
-            float det11 = Determinant3x3(new Vec3(m00, m20, m30), new Vec3(m02, m22, m32), new Vec3(m03, m23, m33));
-            float det12 = Determinant3x3(new Vec3(m00, m10, m30), new Vec3(m02, m12, m32), new Vec3(m03, m13, m33)) * -1;
-            float det13 = Determinant3x3(new Vec3(m00, m10, m20), new Vec3(m02, m12, m22), new Vec3(m03, m13, m23));
+            float cof00 = Determinant3x3(new Vec3(m11, m21, m31), new Vec3(m12, m22, m32), new Vec3(m13, m23, m33));
+            float cof01 = Determinant3x3(new Vec3(m10, m20, m30), new Vec3(m12, m22, m32), new Vec3(m13, m23, m33)) * -1;
+            float cof02 = Determinant3x3(new Vec3(m10, m20, m30), new Vec3(m11, m21, m31), new Vec3(m13, m23, m33));
+            float cof03 = Determinant3x3(new Vec3(m10, m20, m30), new Vec3(m11, m21, m31), new Vec3(m12, m22, m32)) * -1;
 
-            float det20 = Determinant3x3(new Vec3(m10, m20, m30), new Vec3(m11, m21, m31), new Vec3(m13, m23, m33));
-            float det21 = Determinant3x3(new Vec3(m00, m20, m30), new Vec3(m01, m21, m31), new Vec3(m03, m23, m33)) * -1;
-            float det22 = Determinant3x3(new Vec3(m00, m10, m30), new Vec3(m01, m11, m31), new Vec3(m03, m13, m33));
-            float det23 = Determinant3x3(new Vec3(m00, m10, m20), new Vec3(m01, m11, m21), new Vec3(m03, m13, m23)) * -1;
+            float cof10 = Determinant3x3(new Vec3(m01, m21, m31), new Vec3(m02, m22, m32), new Vec3(m03, m23, m33)) * -1;
+            float cof11 = Determinant3x3(new Vec3(m00, m20, m30), new Vec3(m02, m22, m32), new Vec3(m03, m23, m33));
+            float cof12 = Determinant3x3(new Vec3(m00, m20, m30), new Vec3(m01, m21, m31), new Vec3(m03, m23, m33)) * -1;
+            float cof13 = Determinant3x3(new Vec3(m00, m20, m30), new Vec3(m01, m21, m31), new Vec3(m02, m22, m32));
 
-            float det30 = Determinant3x3(new Vec3(m10, m20, m30), new Vec3(m11, m21, m31), new Vec3(m12, m22, m32)) * -1;
-            float det31 = Determinant3x3(new Vec3(m00, m20, m30), new Vec3(m01, m21, m31), new Vec3(m02, m22, m32));
-            float det32 = Determinant3x3(new Vec3(m00, m10, m30), new Vec3(m01, m11, m31), new Vec3(m02, m12, m32)) * -1;
-            float det33 = Determinant3x3(new Vec3(m00, m10, m20), new Vec3(m01, m11, m21), new Vec3(m02, m12, m22));
+            float cof20 = Determinant3x3(new Vec3(m01, m11, m31), new Vec3(m02, m12, m32), new Vec3(m03, m13, m33));
+            float cof21 = Determinant3x3(new Vec3(m00, m10, m30), new Vec3(m02, m12, m32), new Vec3(m03, m13, m33)) * -1;
+            float cof22 = Determinant3x3(new Vec3(m00, m10, m30), new Vec3(m01, m11, m31), new Vec3(m03, m13, m33));
+            float cof23 = Determinant3x3(new Vec3(m00, m10, m30), new Vec3(m01, m11, m31), new Vec3(m02, m12, m32)) * -1;
 
-            return new Mat4x4(new Vector4(det00, det10, det20, det30) / determinant, new Vector4(det01, det11, det21, det31) / determinant, new Vector4(det02, det12, det22, det32) / determinant, new Vector4(det03, det13, det23, det33) / determinant);
+            float cof30 = Determinant3x3(new Vec3(m01, m11, m21), new Vec3(m02, m12, m22), new Vec3(m03, m13, m23)) * -1;
+            float cof31 = Determinant3x3(new Vec3(m00, m10, m20), new Vec3(m02, m12, m22), new Vec3(m03, m13, m23));
+            float cof32 = Determinant3x3(new Vec3(m00, m10, m20), new Vec3(m01, m11, m21), new Vec3(m03, m13, m23)) * -1;
+            float cof33 = Determinant3x3(new Vec3(m00, m10, m20), new Vec3(m01, m11, m21), new Vec3(m02, m12, m22));
+
+            //traspone
+            return new Mat4x4(
+            new Vector4(cof00, cof01, cof02, cof03) / determinant,
+            new Vector4(cof10, cof11, cof12, cof13) / determinant,
+            new Vector4(cof20, cof21, cof22, cof23) / determinant,
+            new Vector4(cof30, cof31, cof32, cof33) / determinant);
         }
     }
 
@@ -178,25 +185,40 @@ public class Mat4x4
     {
         get
         {
+            // w^2 + x^2 + y^2 + z^2 = 1
+
+            //m00 = 1 - 2y^2 -2z^2   m01 = 2xy - 2wz       m02 = 2xz + 2wy
+            //m10 = 2xy + 2wz        m11 = 1 - 2x^2 -2z^2  m12 = 2yz - 2wx
+            //m20 = 2xz - 2wy        m21 = 2yz + 2wx       m22 = 1 - 2x^2 -2y^2
+
             float trace = m00 + m11 + m22;
 
             Quat q = new Quat();
 
             if (trace > 0f)
             {
-                float scale = Mathf.Sqrt(trace + 1f) * 0.5f;
+                //trace = m00(1 - 2y^2 - 2z^2) + m11(1 - 2x^2 - 2z^2) + m22(1 - 2x^2 - 2y^2)
+
+                //trace = 3 - 4x^2 - 4y^2 - 4z^2 = 3 - 4(x^2 + y^2 + z^2)
+
+                //trace = 3 - 4(1 - w^2)
+
+                //trace = 4w^2 - 1
+
+                float scale = Mathf.Sqrt(trace + 1f) * 0.5f; // w
                 q.w = scale;
 
-                //devuelven un vector que apunta en la dirección del eje sobre el cual está rotando el objeto
                 q.x = (m21 - m12) / (scale * 4);
                 q.y = (m02 - m20) / (scale * 4);
                 q.z = (m10 - m01) / (scale * 4);
 
                 return q.normalized;
             }
-            else if (m00 >= m11 && m00 >= m22)
+            else if (m00 >= m11 && m00 >= m22) //ejes mas grandes
             {
-                float scale = Mathf.Sqrt(1f + m00 - m11 - m22);
+                //scale = m00(1 - 2y^2 - 2z^2) - m11(1 - 2x^2 - 2z^2) - m22(1 - 2x^2 - 2y^2) = 4x^2 - 1
+
+                float scale = Mathf.Sqrt(1f + m00 - m11 - m22); //2x
                 q.w = (m21 - m12) / (scale * 2f);
                 q.x = scale / 2f;
                 q.y = (m01 + m10) / (scale * 2f);
@@ -204,7 +226,9 @@ public class Mat4x4
             }
             else if (m11 >= m22)
             {
-                float scale = Mathf.Sqrt(1f + m11 - m00 - m22);
+                //scale = m11(1 - 2x^2 - 2z^2) -m00(1 - 2y^2 - 2z^2)  - m22(1 - 2x^2 - 2y^2) = 4y^2 - 1
+
+                float scale = Mathf.Sqrt(1f + m11 - m00 - m22); //2y
                 q.w = (m02 - m20) / (scale * 2f);
                 q.x = (m01 + m10) / (scale * 2f);
                 q.y = scale / 2f;
@@ -212,7 +236,9 @@ public class Mat4x4
             }
             else
             {
-                float scale = Mathf.Sqrt(1f + m22 - m00 - m11);
+                //scale = m22(1 - 2x^2 - 2y^2) = 4x^2 - m00(1 - 2y^2 - 2z^2) - m11(1 - 2x^2 - 2z^2) = 4z^2 - 1
+
+                float scale = Mathf.Sqrt(1f + m22 - m00 - m11); //2z
                 q.w = (m10 - m01) / (scale * 2f);
                 q.x = (m02 + m20) / (scale * 2f);
                 q.y = (m12 + m21) / (scale * 2f);
